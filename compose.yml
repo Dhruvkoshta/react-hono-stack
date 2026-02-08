@@ -1,0 +1,17 @@
+name: bhvr-stack
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: bhvr-postgres
+    environment:
+      POSTGRES_USER: bhvr
+      POSTGRES_PASSWORD: bhvr
+      POSTGRES_DB: bhvr_auth
+    ports:
+      - "5432:5432"
+    volumes:
+      - bhvr-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  bhvr-postgres-data:
